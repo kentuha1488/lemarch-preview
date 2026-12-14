@@ -323,3 +323,52 @@ footer .wrap>div{min-width:0;overflow-wrap:anywhere}
 /* лист расчёта на средних экранах: больше места под варианты, чтобы они не уходили в лишний ряд */
 @media(min-width:961px) and (max-width:1200px){.calc fieldset{grid-template-columns:120px 1fr;gap:14px;padding:18px 20px}}
 .faq summary{text-wrap:balance}
+
+/* ---- цвет по теме: синька чертежа, воронёная сталь, раскалённый металл, дерево ---- */
+:root{--print:#1C3C6E;--print-line:rgba(255,255,255,.09);--print-ink:#EAF1FB;--print-dim:#9EC3FF;
+  --forge:#BF4A17;--forge-2:#9C3A10;--blk:#1D2225;--oak:#C98A3C;--kraft:#E9DDC6}
+
+/* кнопки цвета раскалённого металла */
+.btn,.top .btn{background:var(--forge);border-color:var(--forge)}
+.btn:hover,.top .btn:hover{background:var(--forge-2);border-color:var(--forge-2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* первый экран на миллиметровке, как лист чертежа */
+.hero{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.prices-line{background:rgba(242,243,239,.9)}
+.prices-line b{color:var(--ink)}
+
+/* работы на воронёной стали: фото дерева и металла на тёмном читаются лучше */
+#raboty{background:var(--blk);color:#E6E9E6;border-bottom:0}
+#raboty h2{color:#fff}
+#raboty .lead{color:#AEB6B8}
+#raboty .filters button{color:#E6E9E6;border-color:#4A5357}
+#raboty .filters button:hover{border-color:#fff}
+#raboty .filters button[aria-pressed=true]{background:var(--oak);border-color:var(--oak);color:#1D2225}
+#raboty .btn.ghost{color:#fff;border-color:#6B7478}
+#raboty .btn.ghost:hover{background:#fff;color:var(--blk)}
+
+/* нормы — настоящая синька */
+.norms{background-color:var(--print);background-image:linear-gradient(var(--print-line) 1px,transparent 1px),linear-gradient(90deg,var(--print-line) 1px,transparent 1px);background-size:24px 24px;color:var(--print-ink);border-bottom:0}
+.norms h2{color:#fff}
+.norms .lead{color:#C4D4EC}
+.norms figure{background:transparent;border:1.5px solid rgba(234,241,251,.55)}
+.norms svg{color:var(--print-ink)}
+.norms svg path[stroke="#2D3337"]{stroke:var(--print-ink)}
+.norms svg g[fill="#B07A45"]{fill:var(--oak)}
+.norms svg .dl,.norms svg path[stroke="#2A4DA5"]{stroke:var(--print-dim)}
+.norms svg marker path{fill:var(--print-dim)}
+.norms svg text{fill:var(--print-ink)}
+.norms svg .tb{fill:var(--print-dim)}
+.norms svg .sm{fill:#C4D4EC}
+.norm-list li{border-color:rgba(234,241,251,.22)!important}
+.norm-list b{color:#fff}
+.norm-list span{color:#C4D4EC}
+
+/* материалы на крафте, под цвет дерева */
+.sec:has(#mat-h){background:var(--kraft)}
+.sec:has(#mat-h) .muted,.sec:has(#mat-h) .lead{color:#5A5148}
+#raboty .work figcaption{color:#AEB6B8}
+#raboty .work button{background:#2A3034}
+.mbar .btn.ghost,.mbar .btn.ghost:hover{background:var(--paper);color:var(--ink);border-color:var(--ink)}
