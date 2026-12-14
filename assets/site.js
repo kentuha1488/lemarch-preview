@@ -29,23 +29,6 @@
     });
   }
 
-  /* ---------- подложки под подписи на чертеже ---------- */
-  function labelBacks() {
-    document.querySelectorAll('.ann text.tx').forEach(function (t) {
-      if (t.previousElementSibling && t.previousElementSibling.classList.contains('tbg')) return;
-      var b = t.getBBox();
-      var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-      r.setAttribute('x', b.x - 6); r.setAttribute('y', b.y - 3);
-      r.setAttribute('width', b.width + 12); r.setAttribute('height', b.height + 6);
-      r.setAttribute('rx', 3);
-      r.setAttribute('class', 'tbg ' + (t.classList.contains('dim-t') ? 'dim-t ' : '') + 'fade');
-      if (t.getAttribute('transform')) r.setAttribute('transform', t.getAttribute('transform'));
-      r.style.animationDelay = t.style.animationDelay;
-      t.parentNode.insertBefore(r, t);
-    });
-  }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(labelBacks); else labelBacks();
-
   /* ---------- галерея ---------- */
   var WORKS = [
     { n: 3, t: 'rail', size: 'big', c: 'Ограждение с геометрическим узором и поручнем из дерева' },
